@@ -1,20 +1,37 @@
-import java.util.Scanner;
-import java.util.ArrayList;
-public class PartA{
-    public static void main(String[] args){
+import java.util.*;
 
-        Scanner sc=new Scanner(System.in);
-        ArrayList<Integer> list =new ArrayList<>();
+class Employee {
+    private int id;
+    private String name;
+    private double salary;
 
-        for(int i=0;i<3;i++){
-            System.out.println("Enter value of index:"+i);
-            int num=sc.nextInt(); //int
-            list.add(num); //int =>integer autoboxing [10,30,4]
-        }
-        int sum=0;
-        for(Integer ele:list){
-            sum+=ele; //unboxing object(Integer) =>list
-        }
-        System.out.println("Sum:"+sum);
+    public Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public double getSalary() { return salary; }
+
+    @Override
+    public String toString() {
+        return "Employee [ID=" + id + ", Name=" + name + ", Salary=" + salary + "]";
+    }
+}
+
+public class EmployeeSortingDemo {
+    public static void main(String[] args) {
+        List<Employee> employees = new ArrayList<>();
+        employees.add(new Employee(101, "Alice", 50000));
+        employees.add(new Employee(102, "Bob", 60000));
+        employees.add(new Employee(103, "Charlie", 55000));
+
+        // Sort by salary ascending using lambda
+        employees.sort((e1, e2) -> Double.compare(e1.getSalary(), e2.getSalary()));
+
+        System.out.println("Employees sorted by salary:");
+        employees.forEach(System.out::println);
     }
 }

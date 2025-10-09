@@ -1,47 +1,43 @@
-import java.io.FileOutputStream;
-import java.io.FileInputStream;
-import java.io.ObjectOutputStream;
-import java.io.ObjectInputStream;
-import java.io.Serializable;
+import java.util.*;
+import java.util.stream.*;
 
-public class PartB {
-    public static void main(String[] args) {
-        student st1 = new student(10, "Arnav");
-        String filename = "byteData.txt";
+class Student {
+    private int id;
+    private String name;
+    private double grade;
 
-        // Serialize the object (write it to file)
-        try {
-            ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename));
-            oos.writeObject(st1);
-            oos.close();
-            System.out.println("Data added");
-            st1.display();
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+    public Student(int id, String name, double grade) {
+        this.id = id;
+        this.name = name;
+        this.grade = grade;
+    }
 
-        // Deserialize the object (read it back)
-        try {
-            ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename));
-            student st2 = (student) ois.readObject();
-            ois.close();
-            st2.display();  // Use display() to print student details
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public double getGrade() { return grade; }
+
+    @Override
+    public String toString() {
+        return "Student [ID=" + id + ", Name=" + name + ", Grade=" + grade + "]";
     }
 }
 
-class student implements Serializable {
-    int id;
-    String name;
+public class StudentStreamDemo {
+    public static void main(String[] args) {
+        List<Student> students = Arrays.asList(
+            new Student(1, "Alice", 9.0),
+            new Student(2, "Bob", 7.5),
+            new Student(3, "Charlie", 8.2),
+            new Student(4, "David", 6.8)
+        );
 
-    student(int id, String name) {
-        this.id = id;
-        this.name = name;
-    }
+        // Filter students with grade >= 8 and sort by name
+        List<Student> filteredSorted = students.stream()
+            .filter(s -> s.getGrade() >= 8)
+            .sorted(Comparator.comparing(Student::getName))
+            .collect(Collectors.toList());
 
-    void display() {
-        System.out.println("id :" + id + " Name: " + name);
+        System.out.println("Filtered and sorted students:");
+        filteredSorted.forEach(System.out::println);
     }
 }

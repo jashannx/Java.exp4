@@ -1,53 +1,52 @@
-import java.io.*;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.*;
 
-public class PartC {
+class Product {
+    private String name;
+    private String category;
+    private double price;
+
+    public Product(String name, String category, double price) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
+    }
+
+    public String getName() { return name; }
+    public String getCategory() { return category; }
+    public double getPrice() { return price; }
+
+    @Override
+    public String toString() {
+        return "Product [Name=" + name + ", Category=" + category + ", Price=" + price + "]";
+    }
+}
+
+public class ProductStreamDemo {
     public static void main(String[] args) {
-        // Prompt the user for how many employees they want to enter
-        Scanner sc = new Scanner(System.in);
-        System.out.println("How many employee entries would you like to add?");
-        int numEntries = sc.nextInt();
-        
-        // Add employee entries in a loop
-        for (int i = 0; i < numEntries; i++) {
-            addEmployee();
-        }
+        List<Product> products = Arrays.asList(
+            new Product("Laptop", "Electronics", 800),
+            new Product("Phone", "Electronics", 600),
+            new Product("Shirt", "Clothing", 40),
+            new Product("Shoes", "Clothing", 80),
+            new Product("Headphones", "Electronics", 150)
+        );
 
-        // Display all employee records
-        display();
-    }
+        // Filter Electronics products and sort by price descending
+        List<Product> electronics = products.stream()
+            .filter(p -> p.getCategory().equalsIgnoreCase("Electronics"))
+            .sorted(Comparator.comparing(Product::getPrice).reversed())
+            .collect(Collectors.toList());
 
-    static void addEmployee() {
-        Scanner sc = new Scanner(System.in);
+        System.out.println("Electronics sorted by price (high to low):");
+        electronics.forEach(System.out::println);
 
-        System.out.println("Enter the ID:");
-        int id = sc.nextInt();
-        sc.nextLine();  // Consume the newline character
+        // Calculate average price of all products
+        double avgPrice = products.stream()
+            .mapToDouble(Product::getPrice)
+            .average()
+            .orElse(0.0);
 
-        System.out.println("Enter the Name:");
-        String name = sc.nextLine();
-
-        System.out.println("Enter the Salary:");
-        double salary = sc.nextDouble();
-
-        // Write the employee details to the file
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("Employee.txt", true))) {
-            writer.write("ID: " + id + ", Name: " + name + ", Salary: " + salary);
-            writer.newLine();
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-    }
-
-    static void display() {
-        try (BufferedReader reader = new BufferedReader(new FileReader("Employee.txt"))) {
-            String line;
-            System.out.println("\nEmployee Records:");
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        System.out.println("Average price of all products: " + avgPrice);
     }
 }
